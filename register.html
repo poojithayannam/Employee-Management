@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Registration</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #1565c0, #0d47a1);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 30px 0;
+        }
+        .card {
+            background: #f0f4ff;
+            width: 480px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h2 { text-align: center; color: #0d47a1; font-size: 26px; margin-bottom: 5px; }
+        .subtitle { text-align: center; color: #888; font-size: 13px; margin-bottom: 20px; }
+        label { display: block; font-weight: 600; color: #333; margin-top: 15px; margin-bottom: 5px; }
+        input, textarea {
+            width: 100%; padding: 10px 12px;
+            border: 1.5px solid #ccc; border-radius: 8px;
+            font-size: 14px; background: white;
+        }
+        input:focus, textarea:focus { border-color: #1565c0; outline: none; }
+        button {
+            width: 100%; padding: 13px;
+            background: #0d47a1; color: white;
+            border: none; border-radius: 8px;
+            font-size: 16px; font-weight: bold;
+            margin-top: 25px; cursor: pointer;
+        }
+        button:hover { background: #1565c0; }
+        .error { color: red; text-align: center; margin-bottom: 10px; }
+        .login-link { text-align: center; margin-top: 15px; font-size: 14px; }
+        .login-link a { color: #0d47a1; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Employee Registration</h2>
+        <p class="subtitle">Please fill out all fields to register</p>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="/register" enctype="multipart/form-data">
+            <label>Full Name:</label>
+            <input type="text" name="full_name" placeholder="Enter your full name" required>
+
+            <label>Employee ID:</label>
+            <input type="text" name="employee_id" placeholder="Enter your employee ID" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" placeholder="Enter your email address" required>
+
+            <label>Phone Number:</label>
+            <input type="text" name="phone" placeholder="Enter your phone number" required>
+
+            <label>Designation:</label>
+            <input type="text" name="designation" placeholder="Enter your designation" required>
+
+            <label>Department:</label>
+            <input type="text" name="department" placeholder="Enter your department" required>
+
+            <label>Salary:</label>
+            <input type="number" name="salary" placeholder="Enter your salary" required>
+
+            <label>Date of Joining:</label>
+            <input type="date" name="date_of_joining" required>
+
+            <label>Experience (years):</label>
+            <input type="number" name="experience" placeholder="Enter years of experience" required>
+
+            <label>Address:</label>
+            <textarea name="address" placeholder="Enter your address" rows="3"></textarea>
+
+            <label>Profile Photo:</label>
+            <input type="file" name="photo" accept="image/*">
+
+            <label>Password:</label>
+            <input type="password" name="password" placeholder="Create a password" required>
+
+            <button type="submit">Register</button>
+        </form>
+        <div class="login-link">
+            Already have an account? <a href="/login">Login here</a>
+        </div>
+    </div>
+</body>
+</html>
